@@ -1,0 +1,11 @@
+# ReiJS (Zero JS Payload)
+# Build artifacts
+index.html
+
+# Deno
+.deno/
+deno.lock
+
+# OS
+.DS_Store
+Thumbs.db

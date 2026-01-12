@@ -1,0 +1,11 @@
+{
+    "compilerOptions": {
+        "jsx": "react",
+        "jsxFactory": "Rei.createElement",
+        "jsxFragmentFactory": "Rei.Fragment",
+        "lib": [
+            "deno.window",
+            "dom"
+        ]
+    }
+}
