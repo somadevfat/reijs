@@ -28,9 +28,12 @@ jobs:
           github_action_config.auto_describe: "true"
           github_action_config.auto_improve: "true"
 
-          # 追記プッシュ等への反応設定（ドキュメントのSelective Tool Execution参照）
+          # 追記プッシュ等への反応設定
           github_action_config.pr_actions: '["opened", "reopened", "synchronize", "ready_for_review"]'
           pr_reviewer.enable_review_on_push: "true"
 
-          # 言備設定
+          # 言語設定を強化（response_languageも指定）
           config.language: "Japanese"
+          config.response_language: "Japanese"
+          pr_reviewer.extra_instructions: "必ず日本語でレビューを書いてください。"
+          pr_description.extra_instructions: "必ず日本語で説明を書いてください。"
