@@ -16,18 +16,16 @@ jobs:
       - name: PR Agent action step
         uses: Codium-ai/pr-agent@main
         env:
-          # モデルと認証
-          config.model: "gemini/gemini-2.0-flash" # 安定版の名称に変更
-          GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # モデルと認証 (ドットを __ に置き換えた大文字形式が最も確実)
+          CONFIG__MODEL: "gemini/gemini-2.0-flash"
+          GOOGLE_AI_STUDIO__GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-          # 【重要】スキップを無効化し、強制的に動かす設定
-          github_action_config.auto_review: "true"
-          github_action_config.auto_describe: "true"
-          # 追記プッシュ(synchronize)時に動かない問題を解決するフラグ
-          pr_reviewer.enable_review_on_push: true
-          # これが漏れているとスキップされることが多いです
-          github_action_config.handle_pr_actions: '["opened", "reopened", "synchronize"]'
+          # 同期(synchronize)イベントをスキップさせないための設定
+          GITHUB_ACTION_CONFIG__AUTO_REVIEW: "true"
+          GITHUB_ACTION_CONFIG__AUTO_DESCRIBE: "true"
+          GITHUB_ACTION_CONFIG__HANDLE_PR_ACTIONS: '["opened", "reopened", "synchronize"]'
+          PR_REVIEWER__ENABLE_REVIEW_ON_PUSH: "true"
 
           # 言語設定
-          config.language: "Japanese"
+          CONFIG__LANGUAGE: "Japanese"
