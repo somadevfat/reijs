@@ -16,13 +16,13 @@ jobs:
       - name: PR Agent action step
         uses: qodo-ai/pr-agent@main
         env:
-          # 公式ドキュメントのGemini Setup例に準拠
+          # モデルを 2.0 Flash にアップグレードして精度を向上
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          config.model: "gemini/gemini-1.5-flash"
-          config.fallback_models: '["gemini/gemini-1.5-flash"]'
+          config.model: "gemini/gemini-3-flash-preview"
+          config.fallback_models: '["gemini/gemini-3-flash-preview"]'
           GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
-          # ツール設定（ドキュメントの例に準拠）
+          # ツール設定
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "true"
           github_action_config.auto_improve: "true"
