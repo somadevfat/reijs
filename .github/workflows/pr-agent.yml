@@ -14,18 +14,22 @@ jobs:
       issues: write
     steps:
       - name: PR Agent action step
-        uses: Codium-ai/pr-agent@main
+        uses: qodo-ai/pr-agent@main
         env:
-          # モデルと認証 (ドットを __ に置き換えた大文字形式が最も確実)
-          CONFIG__MODEL: "gemini/gemini-2.0-flash"
-          GOOGLE_AI_STUDIO__GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 公式ドキュメントのGemini Setup例に準拠
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          config.model: "gemini/gemini-1.5-flash"
+          config.fallback_models: '["gemini/gemini-1.5-flash"]'
+          GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
-          # 同期(synchronize)イベントをスキップさせないための設定
-          GITHUB_ACTION_CONFIG__AUTO_REVIEW: "true"
-          GITHUB_ACTION_CONFIG__AUTO_DESCRIBE: "true"
-          GITHUB_ACTION_CONFIG__HANDLE_PR_ACTIONS: '["opened", "reopened", "synchronize"]'
-          PR_REVIEWER__ENABLE_REVIEW_ON_PUSH: "true"
+          # ツール設定（ドキュメントの例に準拠）
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "true"
+          github_action_config.auto_improve: "true"
 
-          # 言語設定
-          CONFIG__LANGUAGE: "Japanese"
+          # 追記プッシュ等への反応設定（ドキュメントのSelective Tool Execution参照）
+          github_action_config.pr_actions: '["opened", "reopened", "synchronize", "ready_for_review"]'
+          pr_reviewer.enable_review_on_push: "true"
+
+          # 言備設定
+          config.language: "Japanese"
