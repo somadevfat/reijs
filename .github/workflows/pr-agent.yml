@@ -23,10 +23,15 @@ jobs:
           config.custom_model_max_tokens: 1000000
           GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
-          # ツール設定
+          # ツール設定を強化
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "true"
           github_action_config.auto_improve: "true"
+
+          # コードの各行にコメントや提案を出す設定
+          pr_reviewer.inline_code_comments: "true"
+          pr_code_suggestions.commitable_code_suggestions: "true"
+          pr_code_suggestions.num_code_suggestions: "5"
 
           # 追記プッシュ等への反応設定
           github_action_config.pr_actions: '["opened", "reopened", "synchronize", "ready_for_review"]'
