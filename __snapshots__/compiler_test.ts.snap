@@ -1,0 +1,31 @@
+export const snapshot = {};
+
+snapshot[`ReiCompiler - 整合性とスナップショットの検証 1`] = `
+'<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ReiJS | Pure AST Architecture</title>
+  <style>
+    :root { --primary: #000; --bg: #f8f9fa; }
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 2rem; background: var(--bg); color: #000; }
+    .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #eee; }
+    .rei-state-input { display: none; }
+    .rei-trigger { display: inline-block; padding: 0.6rem 1.2rem; background: var(--primary); color: #fff !important; border-radius: 6px; cursor: pointer; user-select: none; transition: opacity 0.2s; font-weight: 500; margin: 0.25rem; }
+    .rei-trigger:hover { opacity: 0.8; }
+    .card { margin-top: 1rem; padding: 1.5rem; background: #fff; border-radius: 8px; border: 1px solid #ddd; }
+    .status-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.8rem; background: #eee; }
+    
+            #rei-state-1-onlp7:checked ~ .container .status-show::after { content: "ON"; color: green; font-weight: bold; }
+            #rei-state-1-onlp7:not(:checked) ~ .container .status-show::after { content: "OFF"; color: red; font-weight: bold; }
+          
+#rei-state-1-onlp7:not(:checked) ~ .container .rei-target-rei-state-1-onlp7 { display: none; }
+#rei-state-1-onlp7:checked ~ .container .rei-target-rei-state-1-onlp7 { display: block; }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="rei-state-1-onlp7" class="rei-state-input" >
+  <div ><label class="rei-trigger" for="rei-state-1-onlp7">Toggle</label><div class="rei-target-rei-state-1-onlp7"><div >Content</div></div></div>
+</body>
+</html>'
+`;
